@@ -1,4 +1,4 @@
-import {randomUUID} from 'node:crypto';
+﻿import {randomUUID} from 'node:crypto';
 import {existsSync, readFileSync, statSync} from 'node:fs';
 import {createServer} from 'node:http';
 import {extname, join, resolve, sep} from 'node:path';
@@ -270,7 +270,7 @@ createServer(async (request, response) => {
         return send(response, 409, {error: 'Không thể hủy lịch đã bắt đầu hoặc đã qua'});
       }
       if (existing.status === 'booked') {
-        db.prepare("UPDATE bookings SET status = 'cancelled' WHERE id = ?").run(bookingId);
+        db.prepare("DELETE FROM bookings WHERE id = ?").run(bookingId);
         cancelledIds = [bookingId];
       }
     }
